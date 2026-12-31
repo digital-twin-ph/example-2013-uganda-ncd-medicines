@@ -1,0 +1,24 @@
+NCD medicines in Uganda's health facilities
+===========================================
+
+Source:   Armstrong-Hough M, Kishore SP, Byakika S, Mutungi G,
+          Nunez-Smith M, Schwartz JI. Data from: Disparities in
+          availability of essential medicines to treat non-communicable
+          diseases in Uganda: a Poisson analysis using the Service
+          Availability and Readiness Assessment. Dryad, version 1,
+          published 2019-01-30. doi:10.5061/dryad.t41s2
+          File ANALYTIC.SARA-with-variable-list.xlsx (retrieved
+          2026-12-28; 36,836 bytes, MD5 9829b995af51508b3dd69b5f2df3382e as
+          Dryad lists it, sha256
+          c1d8def64e4f135cf7e8a6c0eeeba552e2349b45b14315e73053eb1a1e37e948),
+          kept as data/ANALYTIC.SARA-with-variable-list.xlsx.
+
+Published: PLOS ONE, 2018. doi:10.1371/journal.pone.0192332. CC BY 4.0.
+          The meanings of the region, facility type and managing
+          authority codes are from its Table 2.
+
+Terms:    CC0 1.0, as Dryad publishes the data. Dryad's usage note: the
+          original database is the property of the Uganda Ministry of
+          Health. The LICENSE file (CC0) covers this repository's own files.
+
+Changed:  Nothing. The file is kept byte for byte.

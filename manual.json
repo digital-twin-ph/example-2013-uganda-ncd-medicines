@@ -1,0 +1,1123 @@
+{
+ "schema": "fieldwork/manual/1",
+ "example": "example-2013-uganda-ncd-medicines",
+ "intro": "Builds this example in Fieldwork from an empty canvas. The file is this repository's own, chosen from a copy you have downloaded.",
+ "workflows": [
+  {
+   "name": "Which NCD medicines does each level of facility have?",
+   "steps": [
+    {
+     "click": "#new-project",
+     "label": "New project",
+     "opens": "New project"
+    },
+    {
+     "fill": "project-name-input",
+     "label": "Name",
+     "value": "NCD medicines in Uganda's health facilities",
+     "dialog": "New project"
+    },
+    {
+     "click": "#project-create",
+     "label": "Create project",
+     "dialog": "New project"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Which NCD medicines does each level of facility have?"
+    },
+    {
+     "note": "196 health facilities surveyed in 2013 by Uganda's Ministry of Health, from general hospitals down to HC-II. The sample was not drawn in proportion to the country's facilities, so each figure is weighted."
+    },
+    {
+     "source": {
+      "what": "ANALYTIC.SARA-with-variable-list.xlsx, the 196 facilities of the Service Availability and Readiness Assessment, Uganda 2013, that the paper analyses, with its sheet of variables, from the deposit on Dryad (doi:10.5061/dryad.t41s2, CC0), byte for byte",
+      "names": [
+       "ANALYTIC.SARA-with-variable-list.xlsx"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "facilities"
+    },
+    {
+     "select": "facilities"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The workbook's second sheet, Variables, labels each column. Give the same file as the table's data dictionary."
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "fac_type, ManAuthority, region, WEIGHT, M1, M3, M10, M13, M14, M50, M51, M53, M59, M79, M5",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "NCDscore",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 196 facilities"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Say what the columns mean. The labels come from the Variables sheet. Region, facility type and managing authority are codes the file does not explain: their meanings are from the paper's Table 2, whose counts match the file's. WEIGHT is the survey's sampling weight."
+    },
+    {
+     "click": "#describe-columns",
+     "label": "Describe columns…",
+     "opens": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-one",
+     "label": "One row is one",
+     "value": "facility",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-many",
+     "label": "Many rows are",
+     "value": "facilities",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": ".columns-dictionary summary",
+     "label": "Propose from a data dictionary",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-imported",
+     "label": "Use ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-sheet",
+     "label": "Sheet",
+     "value": "Variables",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-map-label",
+     "label": "Label",
+     "value": "Label",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-propose",
+     "label": "Propose descriptions",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-accept-all",
+     "label": "Accept every proposal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-fac_type",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "2 = General hospital; 3 = HC-IV; 4 = HC-III; 5 = HC-II",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-ManAuthority",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "1 = Public; 2 = Private not-for-profit; 3 = Private for-profit",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-region",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "201 = West; 202 = North; 203 = East; 204 = South",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-fac_type",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-ManAuthority",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-region",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M1",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M3",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M10",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M13",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M14",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M50",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M51",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M53",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M59",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M79",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M5",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-NCDscore",
+     "label": "Its values are",
+     "value": "ratio",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-role-WEIGHT",
+     "label": "Its part in the survey's design",
+     "value": "weight",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-save",
+     "label": "Save",
+     "dialog": "What the columns mean"
+    },
+    {
+     "note": "Each medicine column is 1 where the facility had it on the day of the survey. NCDscore counts ten of them: all but M5, ceftriaxone, an antibiotic."
+    },
+    {
+     "add": "descriptive_statistics",
+     "as": "described"
+    },
+    {
+     "connect": {
+      "from": "facilities",
+      "to": "described",
+      "port": "records"
+     }
+    },
+    {
+     "select": "described"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Descriptive statistics"
+    },
+    {
+     "choose": "describe-by",
+     "label": "By: describe within each group of",
+     "value": "fac_type",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"ManAuthority\"])",
+     "label": "ManAuthority",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"region\"])",
+     "label": "region",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "fill": "describe-label",
+     "label": "Label",
+     "value": "NCD medicines by level of facility"
+    },
+    {
+     "click": "[data-label-form=\"describe-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "table_output",
+     "as": "described-shown"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "described-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "described-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "NCD medicines by level of facility"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "a weighted mean NCDscore near 1 at HC-II and near 7 at general hospitals",
+     "check": "NCD medicines by level of facility"
+    }
+   ]
+  },
+  {
+   "name": "Does it differ by who runs the facility?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Does it differ by who runs the facility?"
+    },
+    {
+     "note": "Facilities are run by the government, by private not-for-profit bodies such as churches, or privately for profit."
+    },
+    {
+     "source": {
+      "what": "ANALYTIC.SARA-with-variable-list.xlsx, the 196 facilities of the Service Availability and Readiness Assessment, Uganda 2013, that the paper analyses, with its sheet of variables, from the deposit on Dryad (doi:10.5061/dryad.t41s2, CC0), byte for byte",
+      "names": [
+       "ANALYTIC.SARA-with-variable-list.xlsx"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "facilities"
+    },
+    {
+     "select": "facilities"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The workbook's second sheet, Variables, labels each column. Give the same file as the table's data dictionary."
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "fac_type, ManAuthority, region, WEIGHT, M1, M3, M10, M13, M14, M50, M51, M53, M59, M79, M5",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "NCDscore",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 196 facilities"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Say what the columns mean. The labels come from the Variables sheet. Region, facility type and managing authority are codes the file does not explain: their meanings are from the paper's Table 2, whose counts match the file's. WEIGHT is the survey's sampling weight."
+    },
+    {
+     "click": "#describe-columns",
+     "label": "Describe columns…",
+     "opens": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-one",
+     "label": "One row is one",
+     "value": "facility",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-many",
+     "label": "Many rows are",
+     "value": "facilities",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": ".columns-dictionary summary",
+     "label": "Propose from a data dictionary",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-imported",
+     "label": "Use ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-sheet",
+     "label": "Sheet",
+     "value": "Variables",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-map-label",
+     "label": "Label",
+     "value": "Label",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-propose",
+     "label": "Propose descriptions",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-accept-all",
+     "label": "Accept every proposal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-fac_type",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "2 = General hospital; 3 = HC-IV; 4 = HC-III; 5 = HC-II",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-ManAuthority",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "1 = Public; 2 = Private not-for-profit; 3 = Private for-profit",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-region",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "201 = West; 202 = North; 203 = East; 204 = South",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-fac_type",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-ManAuthority",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-region",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M1",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M3",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M10",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M13",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M14",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M50",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M51",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M53",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M59",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M79",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M5",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-NCDscore",
+     "label": "Its values are",
+     "value": "ratio",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-role-WEIGHT",
+     "label": "Its part in the survey's design",
+     "value": "weight",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-save",
+     "label": "Save",
+     "dialog": "What the columns mean"
+    },
+    {
+     "note": "Each medicine column is 1 where the facility had it on the day of the survey. NCDscore counts ten of them: all but M5, ceftriaxone, an antibiotic."
+    },
+    {
+     "add": "descriptive_statistics",
+     "as": "described"
+    },
+    {
+     "connect": {
+      "from": "facilities",
+      "to": "described",
+      "port": "records"
+     }
+    },
+    {
+     "select": "described"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Descriptive statistics"
+    },
+    {
+     "choose": "describe-by",
+     "label": "By: describe within each group of",
+     "value": "ManAuthority",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"fac_type\"])",
+     "label": "fac_type",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"region\"])",
+     "label": "region",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "fill": "describe-label",
+     "label": "Label",
+     "value": "NCD medicines by managing authority"
+    },
+    {
+     "click": "[data-label-form=\"describe-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "table_output",
+     "as": "described-shown"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "described-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "described-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "NCD medicines by managing authority"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "public facilities with the lowest weighted mean NCDscore",
+     "check": "NCD medicines by managing authority"
+    }
+   ]
+  },
+  {
+   "name": "Does it differ by region?",
+   "steps": [
+    {
+     "click": "#add-workflow",
+     "label": "Add workflow"
+    },
+    {
+     "fill": "workflow-name-edit",
+     "view": "project",
+     "label": "This workflow’s name — the question it answers",
+     "value": "Does it differ by region?"
+    },
+    {
+     "note": "The paper divides Uganda into four regions. South holds Kampala, the capital."
+    },
+    {
+     "source": {
+      "what": "ANALYTIC.SARA-with-variable-list.xlsx, the 196 facilities of the Service Availability and Readiness Assessment, Uganda 2013, that the paper analyses, with its sheet of variables, from the deposit on Dryad (doi:10.5061/dryad.t41s2, CC0), byte for byte",
+      "names": [
+       "ANALYTIC.SARA-with-variable-list.xlsx"
+      ],
+      "from": "this repository, under data/"
+     }
+    },
+    {
+     "add": "table_input",
+     "as": "facilities"
+    },
+    {
+     "select": "facilities"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Tabular data"
+    },
+    {
+     "file": "table-file",
+     "label": "CSV, Excel, Stata, Parquet or PSMSL file",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "note": "The workbook's second sheet, Variables, labels each column. Give the same file as the table's data dictionary."
+    },
+    {
+     "file": "table-dictionary-file",
+     "label": "Its data dictionary, if it has one: CSV, Excel or Stata, one row per variable",
+     "path": "data/ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "Tabular data"
+    },
+    {
+     "choose": "table-shape",
+     "label": "Shape of the file",
+     "value": "wide",
+     "shown": "Wide · one row per subject, a column per variable",
+     "dialog": "Tabular data"
+    },
+    {
+     "click": "#table-keys-choose",
+     "label": "Include these columns…",
+     "opens": "Key columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-keys-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "fac_type, ManAuthority, region, WEIGHT, M1, M3, M10, M13, M14, M50, M51, M53, M59, M79, M5",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-keep",
+     "label": "Keep these",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-keys-done",
+     "label": "Done",
+     "dialog": "Key columns"
+    },
+    {
+     "click": "#table-values-choose",
+     "label": "Choose value columns…",
+     "opens": "Value columns",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-values-paste",
+     "label": "Columns to keep, pasted or typed",
+     "value": "NCDscore",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-keep",
+     "label": "Keep these",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-values-done",
+     "label": "Done",
+     "dialog": "Value columns"
+    },
+    {
+     "click": "#table-dialog #config-apply",
+     "label": "Apply",
+     "dialog": "Tabular data"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "The 196 facilities"
+    },
+    {
+     "click": "[data-label-form=\"table-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "note": "Say what the columns mean. The labels come from the Variables sheet. Region, facility type and managing authority are codes the file does not explain: their meanings are from the paper's Table 2, whose counts match the file's. WEIGHT is the survey's sampling weight."
+    },
+    {
+     "click": "#describe-columns",
+     "label": "Describe columns…",
+     "opens": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-one",
+     "label": "One row is one",
+     "value": "facility",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "columns-record-many",
+     "label": "Many rows are",
+     "value": "facilities",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": ".columns-dictionary summary",
+     "label": "Propose from a data dictionary",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-imported",
+     "label": "Use ANALYTIC.SARA-with-variable-list.xlsx",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-sheet",
+     "label": "Sheet",
+     "value": "Variables",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "columns-map-label",
+     "label": "Label",
+     "value": "Label",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-propose",
+     "label": "Propose descriptions",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-accept-all",
+     "label": "Accept every proposal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-fac_type",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "2 = General hospital; 3 = HC-IV; 4 = HC-III; 5 = HC-II",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-ManAuthority",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "1 = Public; 2 = Private not-for-profit; 3 = Private for-profit",
+     "dialog": "What the columns mean"
+    },
+    {
+     "fill": "column-codes-region",
+     "label": "Codes and what they mean, in order where there is one",
+     "value": "201 = West; 202 = North; 203 = East; 204 = South",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-fac_type",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-ManAuthority",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-region",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M1",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M3",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M10",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M13",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M14",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M50",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M51",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M53",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M59",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M79",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-M5",
+     "label": "Its values are",
+     "value": "nominal",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-scale-NCDscore",
+     "label": "Its values are",
+     "value": "ratio",
+     "dialog": "What the columns mean"
+    },
+    {
+     "choose": "column-role-WEIGHT",
+     "label": "Its part in the survey's design",
+     "value": "weight",
+     "dialog": "What the columns mean"
+    },
+    {
+     "click": "#columns-save",
+     "label": "Save",
+     "dialog": "What the columns mean"
+    },
+    {
+     "note": "Each medicine column is 1 where the facility had it on the day of the survey. NCDscore counts ten of them: all but M5, ceftriaxone, an antibiotic."
+    },
+    {
+     "add": "descriptive_statistics",
+     "as": "described"
+    },
+    {
+     "connect": {
+      "from": "facilities",
+      "to": "described",
+      "port": "records"
+     }
+    },
+    {
+     "select": "described"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Descriptive statistics"
+    },
+    {
+     "choose": "describe-by",
+     "label": "By: describe within each group of",
+     "value": "region",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"fac_type\"])",
+     "label": "fac_type",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "label:has([data-describe-column=\"ManAuthority\"])",
+     "label": "ManAuthority",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Descriptive statistics"
+    },
+    {
+     "fill": "describe-label",
+     "label": "Label",
+     "value": "NCD medicines by region"
+    },
+    {
+     "click": "[data-label-form=\"describe-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "add": "table_output",
+     "as": "described-shown"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "described-shown",
+      "port": "table"
+     }
+    },
+    {
+     "select": "described-shown"
+    },
+    {
+     "fill": "table-label",
+     "label": "Label",
+     "value": "NCD medicines by region"
+    },
+    {
+     "run": true
+    },
+    {
+     "see": "the West and the East with the lowest weighted mean NCDscore",
+     "check": "NCD medicines by region"
+    }
+   ]
+  }
+ ]
+}

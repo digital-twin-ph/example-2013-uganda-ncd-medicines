@@ -1,0 +1,44 @@
+{
+ "schema": "fieldwork/example-provenance/1",
+ "retrieved": "2026-12-28",
+ "title": "NCD medicines in Uganda's health facilities",
+ "source": {
+  "repository": "Dryad",
+  "doi": "10.5061/dryad.t41s2",
+  "page": "https://datadryad.org/dataset/doi:10.5061/dryad.t41s2",
+  "title": "Data from: Disparities in availability of essential medicines to treat non-communicable diseases in Uganda: a Poisson analysis using the Service Availability and Readiness Assessment",
+  "authors": ["Mari Armstrong-Hough", "Sandeep P. Kishore", "Sarah Byakika", "Gerald Mutungi", "Marcella Nunez-Smith", "Jeremy I. Schwartz"],
+  "version": 1,
+  "published": "2019-01-30",
+  "file": {
+   "name": "ANALYTIC.SARA-with-variable-list.xlsx",
+   "bytes": 36836,
+   "md5": "9829b995af51508b3dd69b5f2df3382e",
+   "sha256": "c1d8def64e4f135cf7e8a6c0eeeba552e2349b45b14315e73053eb1a1e37e948",
+   "checkedHow": "Its MD5 matches the one Dryad's API lists for the file",
+   "keptAs": "data/ANALYTIC.SARA-with-variable-list.xlsx, byte for byte"
+  },
+  "usageNote": "Original database is property of Uganda Ministry of Health."
+ },
+ "publishedIn": "PLOS ONE, 2018, doi:10.1371/journal.pone.0192332. Open, CC BY 4.0.",
+ "licence": "CC0-1.0, as Dryad publishes the data.",
+ "codes": {
+  "from": "The paper's Table 2, doi:10.1371/journal.pone.0192332.t002, read 2026-12-30. Its counts by region, facility type and managing authority match the file's, and so do all eleven rows of its count of medicines (none, 1 to 3, 4 or more) by NCDscore.",
+  "region": {"201": "West", "202": "North", "203": "East", "204": "South"},
+  "fac_type": {"2": "General hospital", "3": "HC-IV", "4": "HC-III", "5": "HC-II"},
+  "ManAuthority": {"1": "Public", "2": "Private not-for-profit", "3": "Private for-profit"}
+ },
+ "file": {
+  "rows": 196,
+  "columns": 36,
+  "sheets": ["ANALYTIC.SARA.csv", "Variables"],
+  "weight": "WEIGHT, 18 distinct values, summing to 5,746.7; no stratum or cluster column",
+  "checked": "NCDscore is the sum of the ten medicine columns other than M5 (ceftriaxone) for all 196 facilities. Counted in Python 2026-12-30."
+ },
+ "limits": [
+  "The file gives the weight only; the paper calls the sample stratified across 10 districts.",
+  "PubHosp is labelled 'Public sector hospital' but is 1 for all 125 public facilities.",
+  "The survey year is 2013 in Dryad and the abstract, 2014 in the paper's data statement.",
+  "Table 2 prints 25.5% for HC-IV with 1 to 3 medicines; 4 of 17 is 23.5%."
+ ]
+}
