@@ -378,6 +378,265 @@
      "run": true
     },
     {
+     "note": "To draw the weighted mean count with its interval, keep NCDscore's rows, then chart them by the group. The table holds two estimates, the survey mean and the survey percent, so Chart asks which."
+    },
+    {
+     "add": "select_rows",
+     "as": "score"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "score",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "column",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"NCDscore\"])",
+     "label": "NCDscore",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "NCDscore's rows"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "chart_output",
+     "as": "score-chart"
+    },
+    {
+     "connect": {
+      "from": "score",
+      "to": "score-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-key-column",
+     "label": "Category column",
+     "value": "fac_type",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-estimate",
+     "label": "Estimate",
+     "value": "survey mean",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "NCD medicines in Uganda's health facilities, 2013: mean count by level, weighted",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "SARA Uganda 2013, 196 facilities (Dryad doi:10.5061/dryad.t41s2, CC0). Weighted by WEIGHT, each facility its own unit.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Mean count by level"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "One medicine's weighted percent is drawn the same way: keep its rows, then those where it is 1."
+    },
+    {
+     "add": "select_rows",
+     "as": "insulin"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "insulin",
+      "port": "records"
+     }
+    },
+    {
+     "select": "insulin"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "column",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"M51\"])",
+     "label": "M51",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Insulin's rows"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "select_rows",
+     "as": "insulin-had"
+    },
+    {
+     "connect": {
+      "from": "insulin",
+      "to": "insulin-had",
+      "port": "records"
+     }
+    },
+    {
+     "select": "insulin-had"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "value",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"1\"])",
+     "label": "1",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "Facilities with insulin"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "chart_output",
+     "as": "insulin-chart"
+    },
+    {
+     "connect": {
+      "from": "insulin-had",
+      "to": "insulin-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "insulin-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-key-column",
+     "label": "Category column",
+     "value": "fac_type",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-estimate",
+     "label": "Estimate",
+     "value": "survey percent",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "Facilities with insulin, Uganda 2013, by level, weighted",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "SARA Uganda 2013, 196 facilities (Dryad doi:10.5061/dryad.t41s2, CC0). Weighted by WEIGHT, each facility its own unit.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Insulin by level"
+    },
+    {
+     "run": true
+    },
+    {
      "see": "a weighted mean NCDscore near 1 at HC-II and near 7 at general hospitals",
      "check": "NCD medicines by level of facility"
     }
@@ -746,6 +1005,112 @@
      "run": true
     },
     {
+     "note": "To draw the weighted mean count with its interval, keep NCDscore's rows, then chart them by the group. The table holds two estimates, the survey mean and the survey percent, so Chart asks which."
+    },
+    {
+     "add": "select_rows",
+     "as": "score"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "score",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "column",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"NCDscore\"])",
+     "label": "NCDscore",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "NCDscore's rows"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "chart_output",
+     "as": "score-chart"
+    },
+    {
+     "connect": {
+      "from": "score",
+      "to": "score-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-key-column",
+     "label": "Category column",
+     "value": "ManAuthority",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-estimate",
+     "label": "Estimate",
+     "value": "survey mean",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "NCD medicines in Uganda's health facilities, 2013: mean count by managing authority, weighted",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "SARA Uganda 2013, 196 facilities (Dryad doi:10.5061/dryad.t41s2, CC0). Weighted by WEIGHT, each facility its own unit.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Mean count by managing authority"
+    },
+    {
+     "run": true
+    },
+    {
      "see": "public facilities with the lowest weighted mean NCDscore",
      "check": "NCD medicines by managing authority"
     }
@@ -1109,6 +1474,112 @@
      "fill": "table-label",
      "label": "Label",
      "value": "NCD medicines by region"
+    },
+    {
+     "run": true
+    },
+    {
+     "note": "To draw the weighted mean count with its interval, keep NCDscore's rows, then chart them by the group. The table holds two estimates, the survey mean and the survey percent, so Chart asks which."
+    },
+    {
+     "add": "select_rows",
+     "as": "score"
+    },
+    {
+     "connect": {
+      "from": "described",
+      "to": "score",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Select rows by value"
+    },
+    {
+     "choose": "select-key",
+     "label": "Key column to choose by",
+     "value": "column",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "label:has([data-select-value=\"NCDscore\"])",
+     "label": "NCDscore",
+     "dialog": "Select rows by value"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Select rows by value"
+    },
+    {
+     "fill": "select-label",
+     "label": "Label",
+     "value": "NCDscore's rows"
+    },
+    {
+     "click": "[data-label-form=\"select-label\"] button",
+     "label": "Apply label"
+    },
+    {
+     "run": true
+    },
+    {
+     "add": "chart_output",
+     "as": "score-chart"
+    },
+    {
+     "connect": {
+      "from": "score",
+      "to": "score-chart",
+      "port": "records"
+     }
+    },
+    {
+     "select": "score-chart"
+    },
+    {
+     "click": "#configure-step",
+     "label": "Configure…",
+     "opens": "Chart"
+    },
+    {
+     "choose": "chart-key-column",
+     "label": "Category column",
+     "value": "region",
+     "dialog": "Chart"
+    },
+    {
+     "choose": "chart-estimate",
+     "label": "Estimate",
+     "value": "survey mean",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-title",
+     "label": "Chart title",
+     "value": "NCD medicines in Uganda's health facilities, 2013: mean count by region, weighted",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-source-note",
+     "label": "Source / method note",
+     "value": "SARA Uganda 2013, 196 facilities (Dryad doi:10.5061/dryad.t41s2, CC0). Weighted by WEIGHT, each facility its own unit.",
+     "dialog": "Chart"
+    },
+    {
+     "click": "#config-apply",
+     "label": "Apply",
+     "dialog": "Chart"
+    },
+    {
+     "fill": "chart-label",
+     "label": "Label",
+     "value": "Mean count by region"
     },
     {
      "run": true

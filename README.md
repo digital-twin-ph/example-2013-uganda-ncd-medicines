@@ -38,8 +38,9 @@ Ministry of Health. `LICENSE` (CC0) covers this repository's own files.
 
 Each workflow reads the file with its Variables sheet as the data dictionary, says in **Describe columns…** what the
 codes mean and that `WEIGHT` is the sampling weight, and describes the medicines with **Descriptive statistics**. Each
-group is estimated within the whole survey. The figures are Fieldwork's. `check/reference.py` gives the same to within
-1e-6.
+group is estimated within the whole survey. **Select rows by value** keeps `NCDscore`'s rows, and **Chart** draws the
+weighted mean count at each group with its 95% interval, the whole survey as All. The figures are Fieldwork's.
+`check/reference.py` gives the same to within 1e-6.
 
 **1. Which NCD medicines does each level of facility have?**
 
@@ -52,7 +53,8 @@ group is estimated within the whole survey. The figures are Fieldwork's. `check/
 
 All 196 together: 1.80 weighted (1.46 to 2.14), against 2.02 unweighted.
 
-The percent of facilities with each medicine, weighted (95% interval, Korn and Graubard's):
+The first workflow also draws insulin's weighted percent by level, keeping `M51`'s rows where it is 1. The percent of
+facilities with each medicine, weighted (95% interval, Korn and Graubard's):
 
 | Medicine | General hospital | HC-IV | HC-III | HC-II |
 | --- | --- | --- | --- | --- |
