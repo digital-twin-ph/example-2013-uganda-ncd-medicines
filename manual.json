@@ -18,6 +18,16 @@
      "dialog": "New project"
     },
     {
+     "click": "label:has(input[name=\"project-target-new\"][value=\"publication\"])",
+     "label": "Publication",
+     "dialog": "New project"
+    },
+    {
+     "click": "label:has(input[name=\"project-target-new\"][value=\"gallery\"])",
+     "label": "Gallery",
+     "dialog": "New project"
+    },
+    {
      "click": "#project-create",
      "label": "Create project",
      "dialog": "New project"
